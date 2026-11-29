@@ -1,10 +1,12 @@
-# Ekko
+# Ekko — um assistente que mora no topo da sua tela
 
-**Um assistente que mora no topo da sua tela.** O Ekko ("eco") fica num notch discreto no alto do Windows e mostra o que importa agora: o timer correndo, a música tocando, a próxima reunião. Ao passar o mouse, ele abre um painel com tudo que você precisa no dia.
+> O Ekko ("eco") é um assistente de desktop **local-first para Windows** (com prévia para macOS). Ele fica num notch discreto no alto da tela e mostra o que importa agora: o timer correndo, a música tocando, a próxima reunião. Ao passar o mouse, abre um painel com tudo que você precisa no dia.
 
 ![O notch do Ekko abrindo ao passar o mouse](docs/screenshots/anim-notch.webp)
 
 > **Versão 0.9.0, prévia.** O que já funciona está listado abaixo. As telas que ainda não estão prontas ficam fora dos menus até a fase delas chegar.
+
+---
 
 ## Baixar
 
@@ -14,22 +16,20 @@
 
 **Requisitos:** Windows 10 ou 11 (64 bits). O WebView2 já vem no Windows 11; no Windows 10, o instalador baixa se faltar.
 
-### macOS (prévia)
+**macOS (prévia):** baixe o `Ekko_0.9.0_universal.dmg` na mesma página (Apple Silicon e Intel, macOS 11 ou mais novo) e arraste o Ekko para Aplicativos. O app não é notarizado pela Apple, então na primeira vez o macOS bloqueia: abra **Ajustes do Sistema → Privacidade e Segurança** e clique em **Abrir mesmo assim**. No Mac funcionam o notch, painel, agenda, timers, prateleira e integrações. Os recursos ligados ao Windows (música do sistema, volume, bateria, print de área, limpeza do PC, arrastar da prateleira) ainda não existem lá.
 
-Baixe o `Ekko_0.9.0_universal.dmg` na mesma página de [Releases](https://github.com/Guilhermee19/ekko-hub/releases/latest) (Apple Silicon e Intel, macOS 11 ou mais novo) e arraste o Ekko para Aplicativos. O app não é notarizado pela Apple, então na primeira vez o macOS bloqueia: abra **Ajustes do Sistema → Privacidade e Segurança** e clique em **Abrir mesmo assim**.
+---
 
-No Mac funcionam o notch, painel, agenda, timers, prateleira e integrações. Os recursos ligados ao Windows (música do sistema, volume, bateria, print de área, limpeza do PC, arrastar da prateleira) ainda não existem lá.
+## Sobre o projeto
 
-## O que ele faz
+O Ekko é um app [Tauri](https://tauri.app/) com interface em React e núcleo em Rust. Tudo roda no seu PC: configurações, tarefas e histórico ficam salvos localmente, e as integrações usam as suas próprias contas.
 
-### Vivo, com humor
-
+### 👀 Vivo, com humor
 Os olhos do Ekko piscam e olham em volta. Sem mexer no PC, ele fica com sono e dorme; quando você volta, leva um susto. Coisas boas (o carregador, um fone conectado, arquivos na prateleira) o deixam animado. As trocas são sempre suaves.
 
 ![Os humores do Ekko: calmo, com sono, dormindo, susto e animado](docs/screenshots/anim-moods.webp)
 
-### Sempre à vista, sem atrapalhar
-
+### 💊 Sempre à vista, sem atrapalhar
 A pílula no topo muda conforme o que está acontecendo. Você escolhe o que ela mostra e em que ordem.
 
 | Timer correndo | Música tocando | Ouvindo você |
@@ -42,37 +42,33 @@ A pílula no topo muda conforme o que está acontecendo. Você escolhe o que ela
 - **Do seu jeito:** escolha os cards do Início (água, tarefas, agenda, Meu PC, copiados…) e arraste para mudar a ordem; escolha também quais páginas aparecem no menu.
 - **Agenda:** conectado ao Google Agenda, avisa antes do compromisso e na hora. Um **Confirmar** tira o evento do notch; sem confirmação, ele avisa de novo e fica no notch com um ícone de atraso. Quanto tempo antes, quantas vezes repetir e a cada quanto tempo ficam em *Configurações → Notificações*.
 - **E-mail:** conectado ao Gmail ou ao Outlook (Hotmail), mostra a caixa de entrada na página *E-mail* e avisa no notch quando chega e-mail novo. O botão **Ver** abre a mensagem no navegador. É só leitura: o Ekko não apaga nem envia nada, e promoções não geram aviso.
-- **Clima:** escolha a cidade em *Configurações → Clima* e adicione o card no Início: o tempo agora, a mínima e a máxima e as próximas horas. Quando vem chuva forte ou tempestade, o notch avisa com antecedência (de 1 a 6 h). A previsão é da Open-Meteo, grátis e sem cadastro.
+- **Clima:** escolha a cidade em *Configurações → Clima* e adicione o card no Início: o tempo agora, a mínima e a máxima e as próximas horas. Quando vem chuva forte ou tempestade, o notch avisa com antecedência (de 1 a 6 h). A previsão é da [Open-Meteo](https://open-meteo.com/), grátis e sem cadastro.
 - **Tarefas, lembretes, água e hábitos:** ficam salvos no seu PC, e os lembretes tocam na hora certa.
 - **Some quando precisa:** em jogos e vídeos em tela cheia, o Ekko se esconde sozinho.
 
-### Avisos no próprio notch
-
+### 🔔 Avisos no próprio notch
 Em vez de janelas que pulam na tela, o notch cresce por alguns segundos e mostra o detalhe: a música que começou (com a capa e o progresso), o timer que acabou, a reunião que vai começar (com o botão **Entrar**), o e-mail que chegou (com **Ver**), a chuva forte chegando, a bateria fraca ou o fone que conectou. Passe o mouse para ele esperar; clique para abrir o painel.
 
 ![Avisos no notch: música, timer e aviso](docs/screenshots/anim-alerts.webp)
 
 ![O timer terminou, no notch](docs/screenshots/alarm.webp)
 
-### Enfeitado nas datas especiais
-
+### 🎄 Enfeitado nas datas especiais
 No Natal, Ano Novo, Carnaval, Páscoa, Dia dos Namorados e Halloween, o notch ganha enfeites (neve e pisca-pisca, fogos, confete, um coelho pulando, corações, abóbora e morcegos) e o brilho de baixo fica na cor da data. Os olhos do Ekko não mudam, e tudo combina com a sua persona. Dá para desligar em *Configurações → Temas de época*.
 
 ![Os temas de época nas Configurações](docs/screenshots/anim-seasons.webp)
 
-### Uma prateleira no notch e o histórico do que você copia
-
+### 📋 Prateleira de arquivos e histórico do que você copia
 - **Prateleira de arquivos:** arraste arquivos ou pastas até o notch e solte (imagens aparecem com prévia). Eles ficam guardados ali e depois saem todos juntos (ou um a um) quando você arrasta para outra pasta, o e-mail ou o chat. Você escolhe se o Ekko copia ou move.
 - **Copiados:** o Ekko guarda o histórico do texto que você copia, com busca, fixar e pausar. Senhas copiadas de gerenciadores de senha ficam de fora.
 
-### Cores
-
+### 🎨 Cores
 - **Pegar da tela:** `Win + Shift + C` congela a tela e abre um conta-gotas com lupa. A cor aparece no notch com HEX, RGB e HSL para copiar.
 - **Página Cores:** escolha uma cor pela grade, pelo espectro ou pelos controles RGB, ajuste a opacidade e pegue uma variação mais clara ou mais escura com um clique.
 - **Cole qualquer código:** `#fff`, `#3FE0C5`, `rgb(63, 224, 197)` ou `hsl(170 72% 56%)`, com ou sem transparência.
 - **Salvas e fixadas:** o Ekko guarda as 32 cores mais recentes. As que você fixa nunca saem do histórico.
 
-### De olho no seu PC
+### 🖥️ De olho no seu PC
 
 ![Meu PC](docs/screenshots/mypc.webp)
 
@@ -81,8 +77,7 @@ No Natal, Ano Novo, Carnaval, Páscoa, Dia dos Namorados e Halloween, o notch ga
 - **Finalizar tarefa:** o Ekko tenta fechar o programa direitinho e, se ele não responder, força. Sempre pede confirmação, e os processos essenciais do Windows ficam protegidos.
 - **Verificar meu PC:** analisa memória, processador, programas que abrem com o Windows, arquivos temporários, lixeira e espaço em disco. Também limpa temporários antigos e esvazia a lixeira, avisando antes quanto espaço vai liberar.
 
-### Do jeito que você quiser
-
+### 🪟 Do jeito que você quiser
 O Ekko não precisa ficar no topo. Escolha entre **notch**, **bandeja** (perto do relógio), **bolha flutuante**, **dock lateral**, **central** (uma janela grande) ou **só voz**. Todos têm o mesmo visual do notch, e a troca acontece na hora.
 
 | Bandeja, perto do relógio | Central |
@@ -95,22 +90,19 @@ Você também escolhe a cor (qualquer uma, ou as personas Ekko, Tobby e Ultron) 
 |---|---|
 | ![Tema Ultron](docs/screenshots/theme-ultron.webp) | ![Configurações de aparência](docs/screenshots/settings-appearance.webp) |
 
-### Conectado ao que você já usa
+### 🔌 Conectado ao que você já usa
 
 ![Conexões](docs/screenshots/settings-connections.webp)
 
 - **Spotify:** fila, dispositivos, aleatório e repetir. Controlar a reprodução exige uma conta Premium.
 - **Google Agenda:** seus próximos compromissos no notch.
+- **Gmail e Outlook (Hotmail):** a caixa de entrada na página *E-mail*, só leitura.
 - **Home Assistant:** liga e desliga luzes, tomadas e ventiladores.
 - **Claude Code:** o Ekko detecta se está instalado.
 
 Cada serviço tem um passo a passo dentro do app. O Ekko não usa uma conta própria nesses serviços: você conecta com as suas credenciais.
 
-### Sempre atualizado
-
-Em *Configurações → Sobre*, **Verificar atualizações** procura a versão mais nova no GitHub. Se houver, um clique baixa, confere que o arquivo é exatamente o publicado, instala e reabre o Ekko.
-
-### Rápido no teclado
+### ⌨️ Rápido no teclado
 
 | Atalho | O que faz |
 |---|---|
@@ -124,7 +116,16 @@ Todos são configuráveis em *Configurações → Atalhos*. Se outro programa j�
 |---|---|
 | ![A paleta de comandos abrindo](docs/screenshots/anim-palette.webp) | ![Boas-vindas](docs/screenshots/onboarding.webp) |
 
-## Em breve
+### 🔄 Sempre atualizado
+Em *Configurações → Sobre*, **Verificar atualizações** procura a versão mais nova no GitHub. Se houver, um clique baixa, confere que o arquivo é exatamente o publicado, instala e reabre o Ekko.
+
+### 🔒 Privacidade
+- **Tudo fica no seu PC.** Configurações, tarefas e hábitos são salvos em `%APPDATA%\dev.guidev.ekko\`.
+- **Chaves e tokens** (Spotify, Google, Home Assistant) ficam no **Gerenciador de Credenciais do Windows**, nunca em arquivo de texto.
+- **Toda ação no PC fica registrada:** finalizar tarefas e limpezas vão para um log local que você vê em *Configurações → Privacidade*.
+- **O Ekko não envia telemetria.**
+
+### 🗺️ Em breve
 
 | O quê | Quando |
 |---|---|
@@ -137,48 +138,95 @@ Todos são configuráveis em *Configurações → Atalhos*. Se outro programa j�
 
 O plano completo está no [roadmap](docs/ROADMAP.md).
 
-## Privacidade
+---
 
-- **Tudo fica no seu PC.** Configurações, tarefas e hábitos são salvos em `%APPDATA%\dev.guidev.ekko\`.
-- **Chaves e tokens** (Spotify, Google, Home Assistant) ficam no **Gerenciador de Credenciais do Windows**, nunca em arquivo de texto.
-- **Toda ação no PC fica registrada:** finalizar tarefas e limpezas vão para um log local que você vê em *Configurações → Privacidade*.
-- **O Ekko não envia telemetria.**
+## Tecnologias utilizadas
 
-## Problemas?
-
-Abra uma [issue](https://github.com/Guilhermee19/ekko-hub/issues) dizendo o que aconteceu, a sua versão do Windows e, se der, um print.
+| Categoria | Tecnologia |
+| --- | --- |
+| App desktop | [Tauri 2](https://tauri.app/) (janelas, bandeja, atalhos globais e inicialização com o Windows) |
+| Interface | [React 19](https://react.dev/) + [TypeScript 6](https://www.typescriptlang.org/), [Vite 8](https://vite.dev/) |
+| Estilo | [Tailwind CSS 4](https://tailwindcss.com/) com tokens de cor por persona, ícones [Lucide](https://lucide.dev/) |
+| Estado | [Zustand 5](https://zustand.docs.pmnd.rs/) |
+| Núcleo | [Rust](https://www.rust-lang.org/) (edição 2024) em workspace com três crates |
+| Sistema | [`windows`](https://crates.io/crates/windows) (APIs Win32/WinRT: mídia, áudio, Bluetooth, HID), [`sysinfo`](https://crates.io/crates/sysinfo) |
+| Integrações | [`reqwest`](https://crates.io/crates/reqwest) (OAuth com PKCE), [`keyring`](https://crates.io/crates/keyring) (Gerenciador de Credenciais) |
+| Qualidade | [Vitest 5](https://vitest.dev/), [ESLint 10](https://eslint.org/), [Prettier](https://prettier.io/), Clippy + `cargo test` |
+| Release | [GitHub Actions](https://github.com/features/actions) (instalador NSIS `.exe` e `.dmg` universal) |
 
 ---
 
-## Para desenvolvedores
+## Estrutura
 
-Feito com Tauri 2, React 19, TypeScript, Tailwind 4 e um workspace Rust (`crates/`).
+```
+apps/desktop/                 # App Tauri (workspace npm)
+├── src/
+│   ├── surfaces/             # Uma superfície por janela: notch, panel, orb, dock, hub, voice, settings, gallery...
+│   ├── features/             # Funcionalidades: timers, music, calendar, mail, weather, mypc, shelf, colors...
+│   ├── stores/               # Estado global (Zustand): configurações, humor, atividade ao vivo
+│   ├── lib/ipc/              # Única ponte com o backend (real ou mock da galeria)
+│   ├── theme/                # Tokens de cor e personas
+│   └── ui/                   # Componentes base
+└── src-tauri/                # Casca fina em Rust: comandos IPC, serviços, janelas e bandeja
 
-- **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md).
-- **Arquitetura:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-- **Design:** [docs/DESIGN.md](docs/DESIGN.md).
-- **Regras para quem contribui (pessoas e agentes):** [AGENTS.md](AGENTS.md).
+crates/
+├── ekko-core/                # Regras de negócio puras (timers, tarefas, cores, atalhos, configurações)
+├── ekko-os/                  # Acesso ao sistema (mídia, volume, bateria, periféricos, tela cheia, captura)
+└── ekko-integrations/        # Spotify, Google Agenda, Gmail/Outlook, Home Assistant, clima, atualizações
 
-### Rodar
+scripts/                      # Prints e animações do README e testes de ponta a ponta (CDP)
+docs/                         # Roadmap, arquitetura, design, ADRs, specs, notas de release e prints
+```
 
-Requisitos: Node 24+, Rust estável (MSVC) e WebView2.
+Mais detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN.md](docs/DESIGN.md) e nas regras para quem contribui (pessoas e agentes) em [AGENTS.md](AGENTS.md).
+
+---
+
+## Como rodar localmente
+
+Pré-requisitos: **Node.js 24+**, **Rust estável** (toolchain MSVC no Windows) e **WebView2**.
 
 ```bash
+# Clonar o repositório
+git clone https://github.com/Guilhermee19/ekko-hub.git
+cd ekko-hub
+
+# Instalar as dependências
 npm install
-npm run tauri dev     # o app de verdade (notch, bandeja, atalhos)
-npm run dev           # galeria no navegador (http://127.0.0.1:1420), com todos os modos e dados de exemplo
+
+# Subir o app de verdade (notch, bandeja, atalhos)
+npm run tauri dev
+
+# Ou só a galeria no navegador, com todos os modos e dados de exemplo
+npm run dev
 ```
 
-### Checar
+A galeria abre em `http://127.0.0.1:1420`.
 
-```bash
-npm run check         # eslint + tsc + vitest
-npm run rust:check    # clippy -D warnings + cargo test
-```
+### Variáveis de ambiente
+
+Opcionais, lidas na hora de **compilar**. Copie [`.env.example`](.env.example) para `.env` na raiz (o `.env` fica fora do git):
+
+| Variável | Para quê |
+| --- | --- |
+| `EKKO_GOOGLE_CLIENT_ID` / `EKKO_GOOGLE_CLIENT_SECRET` | Cliente OAuth do Ekko no Google: o Google Agenda conecta com um clique |
+| `EKKO_MS_CLIENT_ID` | App do Ekko no Microsoft Entra: o Outlook (Hotmail) conecta com um clique |
+
+Sem elas o build funciona, mas cada pessoa cadastra o seu Client ID em *Configurações → Conexões*. Na primeira vez que criar o `.env`, rode `cargo clean -p ekko-integrations` antes do build.
+
+### Outros comandos
+
+| Comando | Descrição |
+| --- | --- |
+| `npm run check` | ESLint + `tsc` + Vitest |
+| `npm run rust:check` | `cargo clippy -D warnings` + `cargo test` do workspace |
+| `npm run tauri build` | Gera o instalador em `target/release/bundle/nsis/Ekko_<versão>_x64-setup.exe` |
+| `npm run e2e:onboarding` | Teste de ponta a ponta das boas-vindas no app real |
+| `npm run e2e:smoke-release` | Abre o `.exe` de release e confere que todas as janelas montaram |
 
 ### Testes de ponta a ponta
 
-Os testes de ponta a ponta rodam no app real sem mexer no seu mouse ou teclado. O script conduz a janela pelo DevTools Protocol do WebView2.
+Rodam no app real sem mexer no seu mouse ou teclado: o script conduz a janela pelo DevTools Protocol do WebView2.
 
 ```bash
 # 1. Suba o app com a porta de depuração aberta
@@ -186,6 +234,8 @@ WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333 npm run tauri
 # 2. Com a janela de boas-vindas aberta (primeira vez, ou Configurações → Geral → Refazer boas-vindas)
 npm run e2e:onboarding
 ```
+
+O teste de fumaça (`e2e:smoke-release`) existe porque o build de produção pode quebrar onde o modo dev não quebra. Já aconteceu: um build disparado de `c:\` minúsculo empacotava o React duas vezes e abria janelas vazias (ver `apps/desktop/vite.config.ts`).
 
 ### Release
 
@@ -200,22 +250,7 @@ git merge main
 git push origin production   # o Actions compila, cria a tag v<versão> e publica o release com o .exe e o .dmg
 ```
 
-A tag é criada pelo próprio Actions. Se a versão do `tauri.conf.json` já tiver sido publicada, o merge não gera release (fica só um aviso no Actions).
-
-**Google Agenda com um clique.** O instalador publicado leva o cliente OAuth do próprio Ekko, lido na hora do build das variáveis `EKKO_GOOGLE_CLIENT_ID` e `EKKO_GOOGLE_CLIENT_SECRET` (cadastradas como *secrets* do repositório, em *Settings → Secrets and variables → Actions*). Com elas, a pessoa só clica em **Conectar**. Sem elas o build funciona, mas cada um precisa cadastrar o seu Client ID em *Configurações → Conexões*. Para testar localmente, copie [`.env.example`](.env.example) para `.env` na raiz, preencha os dois valores e rode `npm run tauri dev` (o `.env` fica fora do git).
-
-O `.dmg` do macOS sai de um segundo job, num runner `macos-latest`, que roda depois do Windows e anexa o arquivo ao mesmo release.
-
-O GitHub sempre adiciona "Source code (zip/tar.gz)" sozinho. O que as pessoas baixam é o `.exe` ou o `.dmg` em *Assets*.
-
-Para testar o instalador localmente antes de publicar:
-
-```bash
-npm run tauri build          # gera target/release/bundle/nsis/Ekko_<versão>_x64-setup.exe
-npm run e2e:smoke-release    # abre o .exe de release e confere que todas as janelas montaram
-```
-
-O teste de fumaça existe porque o build de produção pode quebrar onde o modo dev não quebra. Já aconteceu: um build disparado de `c:\` minúsculo empacotava o React duas vezes e abria janelas vazias (ver `apps/desktop/vite.config.ts`).
+A tag é criada pelo próprio Actions. Se a versão do `tauri.conf.json` já tiver sido publicada, o merge não gera release (fica só um aviso no Actions). O `.dmg` do macOS sai de um segundo job, num runner `macos-latest`, que roda depois do Windows e anexa o arquivo ao mesmo release. As variáveis de OAuth do instalador publicado vêm dos *secrets* do repositório (*Settings → Secrets and variables → Actions*).
 
 ### Prints do README
 
@@ -228,3 +263,15 @@ node scripts/screenshots.mjs                    # grava docs/screenshots/*.webp
 node scripts/animations.mjs                     # grava as animações a 30 fps (anim-*.webp, precisa do ffmpeg)
 # ONLY=anim-alerts regrava só uma; GAPS=1 mostra onde o navegador perdeu quadros
 ```
+
+---
+
+## Problemas?
+
+Abra uma [issue](https://github.com/Guilhermee19/ekko-hub/issues) dizendo o que aconteceu, a sua versão do Windows e, se der, um print.
+
+---
+
+## Autor
+
+Desenvolvido por **[Guilherme](https://github.com/Guilhermee19)**.
