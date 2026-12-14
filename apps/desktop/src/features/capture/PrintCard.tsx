@@ -1,9 +1,10 @@
-import { Check, Copy, FolderOpen, X } from 'lucide-react'
+import { Check, Copy, FolderOpen, ScanText, X } from 'lucide-react'
 import { useState } from 'react'
 import { useDragOut } from '@/features/shelf/useDragOut'
 import { useShelf } from '@/features/shelf/store'
 import { backend, type CaptureSaved, type ShelfItem } from '@/lib/ipc'
 import { IconButton } from '@/ui/primitives'
+import { useCopyText } from './useCopyText'
 import './print.css'
 
 /**
@@ -15,6 +16,7 @@ export function PrintCard({ print, onClose }: { print: CaptureSaved; onClose: ()
   const [failed, setFailed] = useState(false)
   const shelved = useShelf((s) => s.items.find((i) => i.id === print.id))
   const drag = useDragOut(print.id ? [print.id] : [])
+  const ocr = useCopyText(print.id)
   const item: ShelfItem = shelved ?? {
     id: print.id ?? print.path,
     path: print.path,
@@ -67,14 +69,27 @@ export function PrintCard({ print, onClose }: { print: CaptureSaved; onClose: ()
         <p className="truncate text-[11.5px] text-muted tabular-nums">
           {print.width} × {print.height} · Imagens\Ekko
         </p>
-        <p className="mt-0.5 text-[11px] text-muted">
-          {failed
-            ? 'Não deu para copiar. Tente de novo.'
-            : copied
-              ? 'Pronto para colar · arraste para usar'
-              : print.id
-                ? 'Clique para copiar · arraste para usar'
-                : 'Prateleira cheia: abra a pasta para usar'}
+        {print.id && (
+          <button
+            type="button"
+            onClick={ocr.run}
+            disabled={ocr.status === 'reading'}
+            title="Lê o texto do print e copia (reconhecimento do Windows)"
+            className="mt-1 flex items-center gap-1 rounded-full bg-content/10 px-2 py-0.5 text-[11px] font-medium text-content transition-colors hover:bg-content/20 disabled:opacity-60"
+          >
+            <ScanText className="size-3" aria-hidden />
+            {ocr.label}
+          </button>
+        )}
+        <p className="mt-0.5 truncate text-[11px] text-muted">
+          {ocr.message ??
+            (failed
+              ? 'Não deu para copiar. Tente de novo.'
+              : copied
+                ? 'Pronto para colar · arraste para usar'
+                : print.id
+                  ? 'Clique para copiar · arraste para usar'
+                  : 'Prateleira cheia: abra a pasta para usar')}
         </p>
       </div>
       <div className="flex flex-col gap-1 self-start">

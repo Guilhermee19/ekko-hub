@@ -11,6 +11,7 @@ import { mockColor } from './colorMock'
 import { mockHud } from './hudMock'
 import { mockMail } from './mailMock'
 import { mockWeather } from './weatherMock'
+import { mockAwake } from './awakeMock'
 import { mockSystem } from './systemMock'
 import { mockTimers } from './mockTimers'
 import {
@@ -97,6 +98,8 @@ export const mockBackend: Backend = {
   },
   listen: (event, cb) => on(event, (p) => cb(p as never)),
   setNotch: (notch) => patch({ notch }),
+  setModes: (modes) => patch({ modes }),
+  resetOrbPosition: () => patch({ orbPosition: null }),
   setAppearance: (appearance) => patch({ appearance }),
   listMonitors: () => Promise.resolve(MONITORS),
   setMonitor: (monitor) => patch({ monitor }),
@@ -168,6 +171,7 @@ export const mockBackend: Backend = {
   ...mockUpdate(),
   ...mockColor({ on, fire }),
   ...mockMail,
+  ...mockAwake({ on, fire }),
   ...mockWeather({ on, fire, weather: () => settings.weather, patch }),
   ...mockCapture({
     on,

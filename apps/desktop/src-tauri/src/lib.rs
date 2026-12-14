@@ -41,6 +41,7 @@ pub fn run() {
             services::shortcuts::init(&handle);
             services::fullscreen::spawn(&handle);
             services::taskbar::spawn(&handle);
+            services::awake::spawn(&handle);
             commands::general::sync_autostart(&handle);
 
             let settings = app.state::<AppState>().settings();
@@ -69,6 +70,8 @@ pub fn run() {
             commands::display::set_hit_rect,
             commands::display::summon,
             commands::display::show_panel_beside_orb,
+            commands::modes::set_modes,
+            commands::modes::reset_orb_position,
             commands::notch::set_notch,
             commands::notch::list_monitors,
             commands::notch::set_monitor,
@@ -176,6 +179,11 @@ pub fn run() {
             commands::capture::capture_cancel,
             commands::capture::capture_start,
             commands::capture::shelf_copy_image,
+            commands::capture::shelf_copy_text,
+            commands::awake::awake_state,
+            commands::awake::awake_start,
+            commands::awake::awake_stop,
+            commands::awake::awake_supported,
             commands::colors::color_start,
             commands::colors::color_loupe,
             commands::colors::color_pick,

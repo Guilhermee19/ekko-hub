@@ -44,4 +44,6 @@ export interface CaptureBackend {
   onCaptureSaved(cb: (s: CaptureSaved) => void): Promise<Unlisten>
   /** Copies a shelved image (a print) to the clipboard as a picture. */
   shelfCopyImage(id: string): Promise<void>
+  /** Reads the text in a shelved image (Windows OCR) and copies it; '' = no text. */
+  shelfCopyText(id: string): Promise<string>
 }

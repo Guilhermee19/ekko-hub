@@ -1,6 +1,7 @@
 //! Long-running background services (state lives in `AppState`).
 
 pub mod audio_levels;
+pub mod awake;
 pub mod calendar;
 pub mod capture;
 pub mod clipboard;

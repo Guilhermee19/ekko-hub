@@ -11,7 +11,7 @@ import {
   Sun,
   type LucideIcon,
 } from 'lucide-react'
-import type { Place, RainAlert, WeatherAlertEvent } from '@/lib/ipc'
+import type { Forecast, Place, RainAlert, WeatherAlertEvent } from '@/lib/ipc'
 
 export interface Sky {
   label: string
@@ -75,3 +75,45 @@ export function rainAlertText(e: WeatherAlertEvent, now: number) {
     detail: rainDetail(e.alert),
   }
 }
+
+/** Hours (local, [from, to)) when the pill shows the weather even without rain. */
+export const MORNING = [6, 11] as const
+const HOUR_MS = 3_600_000
+
+export interface PillWeather {
+  temp: number
+  code: number
+  isDay: boolean
+  /** "Poucas nuvens", "chuva forte às 16:00". */
+  label: string
+  /** A storm within the warning lead time. */
+  warn: boolean
+}
+
+/**
+ * The pill's weather: in the morning always (the day's heavy rain, else the sky), and
+ * at any hour while heavy rain is within `leadHours`. Null = nothing to show.
+ */
+export function pillWeather(
+  forecast: Forecast | null,
+  now: number,
+  leadHours: number,
+): PillWeather | null {
+  if (!forecast) return null
+  const rain = forecast.nextRain && forecast.nextRain.endMs > now ? forecast.nextRain : null
+  const soon = rain && rain.startMs - now <= leadHours * HOUR_MS ? rain : null
+  const hour = new Date(now).getHours()
+  const morning = hour >= MORNING[0] && hour < MORNING[1]
+  if (!soon && !morning) return null
+  const shown = soon ?? rain
+  const label = shown ? lower(rainLine(shown, now)) : sky(forecast.code, forecast.isDay).label
+  return {
+    temp: forecast.temp,
+    code: forecast.code,
+    isDay: forecast.isDay,
+    label,
+    warn: soon?.severity === 'storm',
+  }
+}
+
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)

@@ -5,7 +5,7 @@ import { Button, Segmented, Slider } from '@/ui/primitives'
 import { Field } from './Field'
 
 // One field per notch setting, so each lands on the page it belongs to (Modo de
-// exibição, Notch, Pílula e avisos).
+// exibição, na seção do notch).
 
 const PRESETS = [
   { label: 'Esquerda', offset: 0.18 },

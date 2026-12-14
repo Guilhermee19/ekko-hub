@@ -11,8 +11,6 @@ import {
   Mic,
   Monitor,
   Palette,
-  PanelTop,
-  RectangleHorizontal,
   Settings2,
   Sparkles,
   ShieldCheck,
@@ -43,8 +41,6 @@ const ALL_GROUPS: { title: string; items: { id: SectionId; label: string; icon: 
       items: [
         { id: 'appearance', label: 'Aparência', icon: Palette },
         { id: 'display', label: 'Modo de exibição', icon: Monitor },
-        { id: 'notch', label: 'Notch', icon: PanelTop },
-        { id: 'pill', label: 'Pílula e avisos', icon: RectangleHorizontal },
         { id: 'seasons', label: 'Temas de época', icon: Sparkles },
         { id: 'menu', label: 'Menu do painel', icon: ListOrdered },
         { id: 'avatar', label: 'Avatar', icon: Bot },

@@ -1,7 +1,7 @@
 //! Window catalog: one Tauri window per surface, created lazily.
 //! The frontend picks what to render from the window label.
 
-use ekko_core::NotchSize;
+use ekko_core::Settings;
 use tauri::{AppHandle, Manager, Monitor, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 
 use super::geometry::Rect;
@@ -30,19 +30,24 @@ struct Spec {
     overlay: bool,
 }
 
-fn spec(label: &str, notch: NotchSize) -> Spec {
+fn spec(label: &str, settings: &Settings) -> Spec {
+    let modes = settings.modes;
     let (title, w, h, overlay) = match label {
         // Canvas big enough for the expanded panel; transparent parts are click-through.
         NOTCH => {
-            let (w, h) = notch.canvas();
+            let (w, h) = settings.notch.size.canvas();
             ("Ekko", w, h, true)
         }
-        PANEL => ("Ekko", 400.0, 580.0, true),
-        ORB => ("Ekko", 96.0, 96.0, true),
-        DOCK => ("Ekko", 400.0, 800.0, true),
+        PANEL => {
+            let (w, h) = modes.panel_size.popover();
+            ("Ekko", w, h, true)
+        }
+        ORB => ("Ekko", modes.orb.window(), modes.orb.window(), true),
+        // Height follows the work area.
+        DOCK => ("Ekko", modes.dock.size.dock_width(), 800.0, true),
         VOICE => ("Ekko", 560.0, 140.0, true),
         // Height follows the real taskbar; 48 is Windows 11's default.
-        TASKBAR => ("Ekko", 280.0, 48.0, true),
+        TASKBAR => ("Ekko", f64::from(modes.taskbar.width), 48.0, true),
         HUB => ("Ekko Hub", 1180.0, 760.0, false),
         PALETTE => ("Ekko · Comandos", 680.0, 540.0, true),
         ALARM => ("Ekko · Alarme", 460.0, 300.0, true),
@@ -64,7 +69,7 @@ pub fn ensure(app: &AppHandle, label: &str) -> tauri::Result<WebviewWindow> {
     if let Some(window) = app.get_webview_window(label) {
         return Ok(window);
     }
-    let s = spec(label, notch_size(app));
+    let s = spec(label, &app.state::<AppState>().settings());
     let builder = WebviewWindowBuilder::new(app, label, WebviewUrl::App("index.html".into()))
         .title(s.title)
         .inner_size(s.w, s.h)
@@ -113,7 +118,7 @@ pub fn work_rect(m: &Monitor) -> Rect {
 
 /// Logical spec size → physical pixels for the given monitor.
 pub fn physical_size(app: &AppHandle, label: &str, m: &Monitor) -> (i32, i32) {
-    let s = spec(label, notch_size(app));
+    let s = spec(label, &app.state::<AppState>().settings());
     let scale = m.scale_factor();
     ((s.w * scale).round() as i32, (s.h * scale).round() as i32)
 }
@@ -121,10 +126,6 @@ pub fn physical_size(app: &AppHandle, label: &str, m: &Monitor) -> (i32, i32) {
 pub fn place(window: &WebviewWindow, r: Rect) -> tauri::Result<()> {
     window.set_size(tauri::PhysicalSize::new(r.w as u32, r.h as u32))?;
     window.set_position(tauri::PhysicalPosition::new(r.x, r.y))
-}
-
-fn notch_size(app: &AppHandle) -> NotchSize {
-    app.state::<AppState>().settings().notch.size
 }
 
 /// Monitor under a physical point (used while dragging the notch across screens).

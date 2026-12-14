@@ -65,8 +65,6 @@ export const SECTION_AVAILABILITY: Record<SectionId, Availability> = {
   weather: { status: 'live' },
   appearance: { status: 'live' },
   display: { status: 'live' },
-  notch: { status: 'live' },
-  pill: { status: 'live' },
   seasons: { status: 'live' },
   menu: { status: 'live' },
   avatar: {

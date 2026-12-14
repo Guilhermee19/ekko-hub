@@ -16,7 +16,8 @@ export function AppearancePage() {
         <div className="flex-1">
           <h1 className="text-[20px] font-semibold">Aparência</h1>
           <p className="text-[13px] text-muted">
-            As cores do {name} e o visual das janelas. Notch, pílula e menu têm páginas próprias.
+            As cores do {name} e o visual das janelas. Notch e pílula ficam em Modo de exibição; o
+            menu tem página própria.
           </p>
         </div>
         <ResetButton />

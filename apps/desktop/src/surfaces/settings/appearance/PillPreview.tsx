@@ -1,8 +1,8 @@
-import { CalendarClock, Music2, Timer } from 'lucide-react'
+import { CalendarClock, CloudSun, Music2, Timer } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import type { PillItem } from '@/lib/ipc'
 import { cn } from '@/lib/cn'
-import { pickPillItem } from '@/lib/pillPriority'
+import { fullPriority, pickPillItem } from '@/lib/pillPriority'
 import { useSeason } from '@/features/season/useSeason'
 import { useSettings } from '@/stores/settings'
 import { EkkoEyes } from '@/ui/EkkoEyes'
@@ -17,6 +17,7 @@ const SCENES: { value: Scene; label: string }[] = [
   { value: 'timer', label: 'Timer' },
   { value: 'music', label: 'Música' },
   { value: 'event', label: 'Evento' },
+  { value: 'weather', label: 'Clima' },
   { value: 'all', label: 'Tudo junto' },
 ]
 
@@ -25,11 +26,18 @@ const ACTIVE: Record<Scene, PillItem[]> = {
   timer: ['timer'],
   music: ['music'],
   event: ['event'],
-  all: ['timer', 'event', 'music'],
+  weather: ['weather'],
+  all: ['timer', 'event', 'music', 'weather'],
 }
 
 /** Same widths as notch/layout.ts pillWidth, so the preview matches the real pill. */
-const WIDTH: Record<PillItem | 'idle', number> = { idle: 150, timer: 220, event: 280, music: 320 }
+const WIDTH: Record<PillItem | 'idle', number> = {
+  idle: 150,
+  timer: 220,
+  event: 280,
+  music: 320,
+  weather: 250,
+}
 
 /**
  * Live, local copy of the collapsed notch: uses the real CSS variables (radius, aura,
@@ -40,7 +48,7 @@ export function PillPreview() {
   const name = useSettings((s) => s.settings.assistantName)
   const [scene, setScene] = useState<Scene>('all')
   const season = useSeason()
-  const item = pickPillItem(ACTIVE[scene], look.pillShow, look.pillPriority)
+  const item = pickPillItem(ACTIVE[scene], look.pillShow, fullPriority(look.pillPriority))
   const show = look.pillShow
   const extra = show.clock ? 48 : 0
 
@@ -86,6 +94,11 @@ export function PillPreview() {
           {item === 'music' && (
             <Row icon={<Music2 className="size-3.5 shrink-0 text-accent" />} label="Midnight City">
               <Waveform bars={4} className="h-3" />
+            </Row>
+          )}
+          {item === 'weather' && (
+            <Row icon={<CloudSun className="size-3.5 shrink-0 text-accent" />} label="22°">
+              <span className="truncate text-[11px] text-muted">chuva às 16:00</span>
             </Row>
           )}
           {show.clock && (
