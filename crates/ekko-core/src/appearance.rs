@@ -36,10 +36,17 @@ pub enum PillItem {
     Timer,
     Event,
     Music,
+    /// Morning weather, and heavy rain coming any time of day.
+    Weather,
 }
 
 impl PillItem {
-    pub const ALL: [PillItem; 3] = [PillItem::Timer, PillItem::Event, PillItem::Music];
+    pub const ALL: [PillItem; 4] = [
+        PillItem::Timer,
+        PillItem::Event,
+        PillItem::Music,
+        PillItem::Weather,
+    ];
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -92,6 +99,8 @@ pub struct PillShow {
     pub battery: bool,
     /// Quick flashes when Caps Lock, mic, brightness, volume or power change.
     pub system: bool,
+    /// The weather in the morning and heavy rain coming (needs a city in Clima).
+    pub weather: bool,
 }
 
 impl Default for PillShow {
@@ -106,6 +115,7 @@ impl Default for PillShow {
             event: true,
             battery: true,
             system: true,
+            weather: true,
         }
     }
 }
@@ -290,7 +300,12 @@ mod tests {
         .sanitized();
         assert_eq!(
             s.pill_priority,
-            vec![PillItem::Music, PillItem::Timer, PillItem::Event]
+            vec![
+                PillItem::Music,
+                PillItem::Timer,
+                PillItem::Event,
+                PillItem::Weather
+            ]
         );
     }
 

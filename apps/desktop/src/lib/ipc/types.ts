@@ -18,10 +18,13 @@ import type { UpdateBackend } from './updateTypes'
 import type { ColorBackend } from './colorTypes'
 import type { HudBackend } from './hudTypes'
 import type { MailBackend } from './mailTypes'
+import type { AwakeBackend } from './awakeTypes'
 import { DEFAULT_WEATHER, type WeatherBackend, type WeatherSettings } from './weatherTypes'
 import type { SystemBackend } from './systemTypes'
+import { DEFAULT_MODES, type ModesSettings } from './modesTypes'
 
 export * from './appearanceTypes'
+export * from './modesTypes'
 export * from './mediaTypes'
 export * from './integrations'
 export * from './generalTypes'
@@ -35,6 +38,7 @@ export * from './colorTypes'
 export * from './hudTypes'
 export * from './mailTypes'
 export * from './weatherTypes'
+export * from './awakeTypes'
 
 export type DisplayMode = 'notch' | 'tray' | 'orb' | 'dock' | 'hub' | 'voice-only' | 'taskbar'
 export type Persona = 'ekko' | 'ultron' | 'tobby'
@@ -84,6 +88,8 @@ export interface Settings {
   monitor: number
   orbPosition: [number, number] | null
   notch: NotchSettings
+  /** Dock, orb, taskbar, hub, voice and popover customization. */
+  modes: ModesSettings
   appearance: AppearanceSettings
   /** False until the welcome flow is finished. */
   onboarded: boolean
@@ -105,6 +111,7 @@ export const DEFAULT_SETTINGS: Settings = {
   monitor: 0,
   orbPosition: null,
   notch: DEFAULT_NOTCH,
+  modes: DEFAULT_MODES,
   appearance: DEFAULT_APPEARANCE,
   onboarded: false,
   general: DEFAULT_GENERAL,
@@ -169,7 +176,8 @@ export interface Backend
     ColorBackend,
     HudBackend,
     MailBackend,
-    WeatherBackend {
+    WeatherBackend,
+    AwakeBackend {
   readonly kind: 'tauri' | 'mock'
   getSettings(): Promise<Settings>
   onSettingsChanged(cb: (s: Settings) => void): Promise<Unlisten>
@@ -188,6 +196,10 @@ export interface Backend
   broadcast<T>(event: string, payload: T): Promise<void>
   listen<T>(event: string, cb: (payload: T) => void): Promise<Unlisten>
   setNotch(notch: NotchSettings): Promise<void>
+  /** Sanitized and broadcast by the backend; the surface on screen follows. */
+  setModes(modes: ModesSettings): Promise<void>
+  /** Sends the orb back to its default corner. */
+  resetOrbPosition(): Promise<void>
   /** Look on top of the persona; sanitized and broadcast by the backend. */
   setAppearance(appearance: AppearanceSettings): Promise<void>
   listMonitors(): Promise<MonitorInfo[]>

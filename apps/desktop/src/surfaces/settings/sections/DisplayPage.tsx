@@ -1,33 +1,24 @@
-import { backend } from '@/lib/ipc'
-import { useSettings } from '@/stores/settings'
-import { Segmented } from '@/ui/primitives'
 import { DisplayModePicker } from '../DisplayModePicker'
 import { Field } from '../Field'
+import { ModeSettings } from '../modes/ModeSettings'
 import { MonitorField } from '../NotchFields'
 import { PageFrame } from './GeneralControls'
 
-/** Where Ekko lives on the screen: the mode, the monitor and the dock side. */
+/** Where Ekko lives on the screen: the mode, the monitor and that mode's own options. */
 export function DisplayPage() {
-  const dockSide = useSettings((s) => s.settings.dockSide)
   return (
     <PageFrame
       title="Modo de exibição"
-      subtitle="Onde o Ekko fica na sua tela. Dá para trocar a qualquer momento, sem reiniciar."
+      subtitle="Onde o Ekko fica na sua tela e como cada modo se comporta. Tudo muda na hora, sem reiniciar."
     >
-      <Field title="Modo" hint="Como ele aparece: no topo, na barra de tarefas, perto do relógio, flutuando ou de lado.">
+      <Field
+        title="Modo"
+        hint="Como ele aparece: no topo, na barra de tarefas, perto do relógio, flutuando ou de lado. As opções do modo escolhido ficam logo abaixo."
+      >
         <DisplayModePicker />
       </Field>
       <MonitorField />
-      <Field title="Lado do dock" hint="Usado no modo Dock lateral.">
-        <Segmented
-          value={dockSide}
-          options={[
-            { value: 'left', label: 'Esquerda' },
-            { value: 'right', label: 'Direita' },
-          ]}
-          onChange={(side) => void backend.setDockSide(side)}
-        />
-      </Field>
+      <ModeSettings />
     </PageFrame>
   )
 }

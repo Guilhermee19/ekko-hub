@@ -33,4 +33,5 @@ export const tauriCapture: CaptureBackend = {
   captureCancel: () => invoke('capture_cancel'),
   onCaptureSaved: (cb) => listen<CaptureSaved>(CAPTURE_SAVED, (e) => cb(e.payload)),
   shelfCopyImage: (id) => invoke('shelf_copy_image', { id }),
+  shelfCopyText: (id) => invoke('shelf_copy_text', { id }),
 }

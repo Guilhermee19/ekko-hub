@@ -12,6 +12,7 @@ import { useAudioLevels } from '@/features/music/useAudioLevels'
 import { HudChip } from '@/features/hud/HudChips'
 import { formatRemaining } from '@/lib/time'
 import { EventChip } from './EventChip'
+import { degrees, sky } from '@/features/weather/weather'
 import { useNow } from './useNow'
 
 /**
@@ -133,7 +134,7 @@ function Readout({
   )
 }
 
-/** HH:MM on the right of the pill (optional in Configurações → Pílula e avisos). */
+/** HH:MM on the right of the pill (optional in Configurações → Modo de exibição → Notch). */
 function Clock() {
   const now = useNow(true, 15_000)
   const d = new Date(now)
@@ -214,6 +215,18 @@ function ActivityChip({ activity, controls }: { activity: Activity; controls: bo
     )
   }
   if (activity.kind === 'hud') return <HudChip activity={activity} />
+  if (activity.kind === 'weather') {
+    const Icon = sky(activity.code, activity.isDay).icon
+    return (
+      <span className={chip}>
+        <Icon className={cn('size-3.5 shrink-0', activity.warn ? 'text-danger' : 'text-accent')} />
+        <span className="shrink-0 font-semibold tabular-nums">{degrees(activity.temp)}</span>
+        <span className={cn('truncate', activity.warn ? 'text-danger' : 'text-muted')}>
+          {activity.label}
+        </span>
+      </span>
+    )
+  }
   return (
     <span className={chip}>
       <Volume2 className="size-3.5 text-accent" />

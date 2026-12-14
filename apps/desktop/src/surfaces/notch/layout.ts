@@ -37,6 +37,9 @@ export function pillWidth(p: Presence): number {
       return 220
     case 'volume':
       return 240
+    case 'weather':
+      // Eyes, icon and degrees, then the label.
+      return Math.min(360, 140 + Math.round(p.activity.label.length * 6.6))
     case 'hud':
       // Levels show a bar; messages need room for their text (low battery is long).
       return p.activity.level !== undefined

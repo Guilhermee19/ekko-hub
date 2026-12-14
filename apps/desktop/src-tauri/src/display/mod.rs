@@ -7,7 +7,7 @@ pub mod notch;
 pub mod summon;
 pub mod windows;
 
-use ekko_core::{DisplayMode, DockSide};
+use ekko_core::{DisplayMode, DockSide, VoicePosition};
 use tauri::{AppHandle, Manager, WebviewWindow};
 
 use crate::state::AppState;
@@ -37,9 +37,27 @@ pub fn apply(app: &AppHandle, mode: DisplayMode) -> tauri::Result<()> {
     }
     window.show()?;
     if mode == DisplayMode::Hub {
+        window.set_always_on_top(app.state::<AppState>().settings().modes.hub.always_on_top)?;
         window.set_focus()?;
     }
     Ok(())
+}
+
+/// After a mode setting changed: re-sizes and re-places the surface on screen. No
+/// window is created here, so sync commands can call it.
+pub fn refresh(app: &AppHandle) -> tauri::Result<()> {
+    let settings = app.state::<AppState>().settings();
+    let Some(label) = primary_surface(settings.display_mode) else {
+        return Ok(());
+    };
+    let Some(window) = app.get_webview_window(label) else {
+        return Ok(());
+    };
+    if label == HUB {
+        // The user sizes and moves the hub; only its "on top" follows the setting.
+        return window.set_always_on_top(settings.modes.hub.always_on_top);
+    }
+    position(app, &window, label)
 }
 
 /// The always-visible surface of each mode. Tray and voice-only have none.
@@ -66,8 +84,11 @@ pub fn position(app: &AppHandle, window: &WebviewWindow, label: &str) -> tauri::
         ORB => geometry::orb(work, w, settings.orb_position, MARGIN * 2),
         DOCK => geometry::dock(work, settings.dock_side == DockSide::Right, w),
         VOICE => {
-            let bottom = work.bottom() - h - MARGIN * 4;
-            Rect::new(work.x + (work.w - w) / 2, bottom, w, h)
+            let y = match settings.modes.voice.position {
+                VoicePosition::Top => work.y + MARGIN * 4,
+                VoicePosition::Bottom => work.bottom() - h - MARGIN * 4,
+            };
+            Rect::new(work.x + (work.w - w) / 2, y, w, h)
         }
         HUB => geometry::centered(work, w, h),
         TASKBAR => {

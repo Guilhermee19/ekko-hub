@@ -62,5 +62,6 @@ export function mockCapture({ on, fire, shelve }: Bus): CaptureBackend {
     },
     onCaptureSaved: (cb) => on(CAPTURE_SAVED, (s) => cb(s as CaptureSaved)),
     shelfCopyImage: () => Promise.resolve(),
+    shelfCopyText: () => Promise.resolve('Texto de exemplo lido do print'),
   }
 }

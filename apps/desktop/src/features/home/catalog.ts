@@ -3,6 +3,7 @@ import {
   BatteryMedium,
   CalendarDays,
   CloudSun,
+  Coffee,
   Clipboard,
   Cpu,
   Droplets,
@@ -27,6 +28,7 @@ export type HomeCardId =
   | 'music'
   | 'colors'
   | 'weather'
+  | 'awake'
 
 export interface HomeCardMeta {
   id: HomeCardId
@@ -68,6 +70,12 @@ export const HOME_CARDS: HomeCardMeta[] = [
     hint: 'Tempo agora, próximas horas e aviso de chuva forte',
     icon: CloudSun,
     width: 2,
+  },
+  {
+    id: 'awake',
+    label: 'Manter acordado',
+    hint: 'Impede o PC e a tela de dormir por um tempo',
+    icon: Coffee,
   },
 ]
 

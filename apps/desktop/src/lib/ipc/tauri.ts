@@ -12,6 +12,7 @@ import { tauriColor } from './colorTauri'
 import { tauriHud } from './hudTauri'
 import { tauriMail } from './mailTauri'
 import { tauriWeather } from './weatherTauri'
+import { tauriAwake } from './awakeTauri'
 import { tauriSystem } from './systemTauri'
 import type { Backend, Settings } from './types'
 import type { TimersSnapshot } from './types'
@@ -48,6 +49,7 @@ export const tauriBackend: Backend = {
   ...tauriHud,
   ...tauriMail,
   ...tauriWeather,
+  ...tauriAwake,
   getSettings: () => invoke<Settings>('get_settings'),
   onSettingsChanged: (cb) => listen<Settings>(EVENTS.settingsChanged, (e) => cb(e.payload)),
   setDisplayMode: (mode) => invoke('set_display_mode', { mode }),
@@ -63,6 +65,8 @@ export const tauriBackend: Backend = {
   broadcast: (event, payload) => emit(event, payload),
   listen: (event, cb) => listen(event, (e) => cb(e.payload as never)),
   setNotch: (notch) => invoke('set_notch', { notch }),
+  setModes: (modes) => invoke('set_modes', { modes }),
+  resetOrbPosition: () => invoke('reset_orb_position'),
   setAppearance: (appearance) => invoke('set_appearance', { appearance }),
   listMonitors: () => invoke('list_monitors'),
   setMonitor: (index) => invoke('set_monitor', { index }),

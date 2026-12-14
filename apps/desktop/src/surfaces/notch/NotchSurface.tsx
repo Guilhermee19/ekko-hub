@@ -7,6 +7,8 @@ import { PrintCard } from '@/features/capture/PrintCard'
 import { useRecentPrint } from '@/features/capture/useRecentPrint'
 import { useSystemHud } from '@/features/hud/useSystemHud'
 import { ShelfChip, SHELF_CHIP_W } from '@/features/shelf/ShelfChip'
+import { AwakeChip, AWAKE_CHIP_W } from '@/features/awake/AwakeChip'
+import { useAwake } from '@/features/awake/store'
 import { SeasonSky } from '@/features/season/SeasonSky'
 import { useSeason } from '@/features/season/useSeason'
 import { ShelfTray } from '@/features/shelf/ShelfTray'
@@ -63,6 +65,7 @@ export function NotchSurface() {
   const drag = useNotchDrag(toggleHeld)
   const dropping = useFileDrop()
   const shelved = useShelf((s) => s.items.length > 0)
+  const awake = useAwake((s) => s.on)
   const recent = useRecentPrint()
   const season = useSeason()
 
@@ -83,6 +86,7 @@ export function NotchSurface() {
   const extraW =
     (pillShow.clock ? CLOCK_W : 0) +
     (shelved ? SHELF_CHIP_W : 0) +
+    (awake ? AWAKE_CHIP_W : 0) +
     (pillShow.musicControls && showsMusic(presence) ? MINI_TRANSPORT_W : 0)
   const box = notchBox(look, notch.size, presence, anchor ?? undefined, pillScale, extraW)
   // The pill zooms its content; the box (hit rect) is already scaled, so undo it in px.
@@ -170,6 +174,7 @@ export function NotchSurface() {
                 <SeasonSky season={season} props={look === 'panel' || isQuiet(presence)} />
               )}
               <PresenceLine eyes center={look === 'panel'} />
+              <AwakeChip />
               <ShelfChip />
               {expanded && (
                 <IconButton

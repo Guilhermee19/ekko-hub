@@ -1,5 +1,8 @@
 import { isAcked, useCalendar } from '@/features/calendar/store'
 import { useMusic } from '@/features/music/store'
+import { pillWeather } from '@/features/weather/weather'
+import { useWeather } from '@/features/weather/store'
+import { fullPriority } from '@/lib/pillPriority'
 import { DEFAULT_EVENT_ALERTS, type CalendarAck, type CalendarEvent } from '@/lib/ipc'
 import { useNow } from '@/surfaces/shared/useNow'
 import {
@@ -15,15 +18,16 @@ import { useSettings } from './settings'
 // What the notch pill shows when Ekko is idle: derived live from the real sources
 // (timers, calendar, now playing) instead of being pushed by each feature.
 
-export type LiveKind = 'timer' | 'event' | 'music'
+export type LiveKind = 'timer' | 'event' | 'music' | 'weather'
 
-export const DEFAULT_PRIORITY: LiveKind[] = ['timer', 'event', 'music']
+export const DEFAULT_PRIORITY: LiveKind[] = ['timer', 'event', 'music', 'weather']
 
 export interface LiveSources {
   timers: Timer[]
   pomodoro: Pomodoro
   music: { title: string; artist: string; playing: boolean } | null
   event: Extract<Activity, { kind: 'event' }> | null
+  weather?: Extract<Activity, { kind: 'weather' }> | null
 }
 
 /** Pure pick: first source in `priority` that has something, skipping hidden kinds. */
@@ -53,6 +57,7 @@ function candidate(kind: LiveKind, src: LiveSources): Activity | null {
     return null
   }
   if (kind === 'event') return src.event
+  if (kind === 'weather') return src.weather ?? null
   // Music only while something is actually playing; a paused player stays quiet.
   return src.music?.playing ? { kind: 'music', ...src.music } : null
 }
@@ -95,12 +100,22 @@ export function usePresence(): Presence {
     (s) => (s.settings.general.eventAlerts ?? DEFAULT_EVENT_ALERTS).beforeMin,
   )
   const { pillPriority, pillShow } = useSettings((s) => s.settings.appearance)
-  // Re-check every 30 s so an event appears when it enters the lead window.
-  const now = useNow(events.length > 0, 30_000)
+  const forecast = useWeather((s) => s.forecast)
+  const leadHours = useSettings((s) => s.settings.weather?.leadHours ?? 2)
+  // Re-check every 30 s so an event (or the rain) appears when it enters its window.
+  const now = useNow(events.length > 0 || forecast !== null, 30_000)
   if (presence.activity) return presence
   const music = track ? { title: track.title, artist: track.artist, playing } : null
   const event = eventActivity(events, now, leadMin, acked)
-  const hidden = { timer: !pillShow.timer, event: !pillShow.event, music: !pillShow.music }
-  const activity = pickActivity({ timers, pomodoro, music, event }, pillPriority, hidden)
+  const w = pillWeather(forecast, now, leadHours)
+  const weather = w && { kind: 'weather' as const, ...w }
+  const hidden = {
+    timer: !pillShow.timer,
+    event: !pillShow.event,
+    music: !pillShow.music,
+    weather: !pillShow.weather,
+  }
+  const priority = fullPriority(pillPriority)
+  const activity = pickActivity({ timers, pomodoro, music, event, weather }, priority, hidden)
   return { ...presence, activity }
 }

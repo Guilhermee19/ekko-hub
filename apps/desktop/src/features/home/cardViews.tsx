@@ -11,6 +11,7 @@ import { formatWhen } from '@/features/tasks/due'
 import { useTasks } from '@/features/tasks/store'
 import { useTimers } from '@/features/timers/store'
 import { WeatherCard } from '@/features/weather/WeatherCard'
+import { AwakeCard } from '@/features/awake/AwakeCard'
 import { formatRemaining } from '@/lib/time'
 import type { PageProps } from '@/surfaces/panel/pages'
 import { useNow } from '@/surfaces/shared/useNow'
@@ -178,4 +179,5 @@ export const CARD_VIEW: Record<HomeCardId, ComponentType<CardProps>> = {
   music: MusicCard,
   colors: ColorsCard,
   weather: WeatherCard,
+  awake: AwakeCard,
 }

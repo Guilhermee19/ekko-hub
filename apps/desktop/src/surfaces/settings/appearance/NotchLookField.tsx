@@ -33,39 +33,7 @@ export function NotchLookField() {
             format={percent}
             onChange={(notchOpacity) => setAppearance({ notchOpacity })}
           />
-          <SliderRow
-            label="Brilho de baixo"
-            value={look.notchGlow}
-            min={L.notchGlow[0]}
-            max={L.notchGlow[1]}
-            step={0.05}
-            format={percent}
-            onChange={(notchGlow) => setAppearance({ notchGlow })}
-          />
-          <div className="flex flex-wrap items-center gap-3 text-[12px] text-muted">
-            <span className="w-28 shrink-0">Contorno</span>
-            <Segmented
-              value={look.notchOutline}
-              options={[
-                { value: 'none', label: 'Nenhum' },
-                { value: 'line', label: 'Linha' },
-                { value: 'glow', label: 'Brilho' },
-                { value: 'shadow', label: 'Sombra' },
-              ]}
-              onChange={(notchOutline) => setAppearance({ notchOutline })}
-            />
-          </div>
-          {look.notchOutline !== 'none' && (
-            <SliderRow
-              label="Força do contorno"
-              value={look.notchOutlineStrength}
-              min={L.notchOutlineStrength[0]}
-              max={L.notchOutlineStrength[1]}
-              step={0.05}
-              format={percent}
-              onChange={(notchOutlineStrength) => setAppearance({ notchOutlineStrength })}
-            />
-          )}
+          <GlowControls />
           <SliderRow
             label="Tamanho"
             value={look.notchScale}
@@ -78,5 +46,48 @@ export function NotchLookField() {
         </div>
       </div>
     </Field>
+  )
+}
+
+/** Bottom light and outline: shared by every surface drawn in the notch's look (dock
+ *  tab, bubble, taskbar tile, hub face). */
+export function GlowControls() {
+  const look = useAppearance()
+  return (
+    <>
+      <SliderRow
+        label="Brilho de baixo"
+        value={look.notchGlow}
+        min={L.notchGlow[0]}
+        max={L.notchGlow[1]}
+        step={0.05}
+        format={percent}
+        onChange={(notchGlow) => setAppearance({ notchGlow })}
+      />
+      <div className="flex flex-wrap items-center gap-3 text-[12px] text-muted">
+        <span className="w-28 shrink-0">Contorno</span>
+        <Segmented
+          value={look.notchOutline}
+          options={[
+            { value: 'none', label: 'Nenhum' },
+            { value: 'line', label: 'Linha' },
+            { value: 'glow', label: 'Brilho' },
+            { value: 'shadow', label: 'Sombra' },
+          ]}
+          onChange={(notchOutline) => setAppearance({ notchOutline })}
+        />
+      </div>
+      {look.notchOutline !== 'none' && (
+        <SliderRow
+          label="Força do contorno"
+          value={look.notchOutlineStrength}
+          min={L.notchOutlineStrength[0]}
+          max={L.notchOutlineStrength[1]}
+          step={0.05}
+          format={percent}
+          onChange={(notchOutlineStrength) => setAppearance({ notchOutlineStrength })}
+        />
+      )}
+    </>
   )
 }

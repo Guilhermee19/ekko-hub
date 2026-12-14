@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp, GripVertical } from 'lucide-react'
 import type { PillItem, PillShow } from '@/lib/ipc'
 import { cn } from '@/lib/cn'
-import { movePillItem } from '@/lib/pillPriority'
+import { fullPriority, movePillItem } from '@/lib/pillPriority'
 import { useSortable } from '@/lib/useSortable'
 import { Card, IconButton } from '@/ui/primitives'
 import { Field } from '../Field'
@@ -20,6 +20,11 @@ const PARTS: { id: keyof PillShow; label: string; hint: string }[] = [
   },
   { id: 'event', label: 'Próximo evento', hint: 'Compromisso que está chegando.' },
   {
+    id: 'weather',
+    label: 'Clima',
+    hint: 'De manhã, a temperatura e se vai chover. Chuva forte chegando aparece a qualquer hora.',
+  },
+  {
     id: 'battery',
     label: 'Bateria',
     hint: 'Avisa por 5 s quando começa a carregar e quando chega a 15%, 10% e 5%.',
@@ -35,6 +40,7 @@ const ITEM_LABEL: Record<PillItem, string> = {
   timer: 'Timer',
   event: 'Evento',
   music: 'Música',
+  weather: 'Clima',
 }
 
 /** What the collapsed pill may show and which activity wins when several happen. */
@@ -63,7 +69,7 @@ export function PillFields() {
         title="Prioridade"
         hint="Quando várias coisas acontecem juntas, a de cima ganha. Arraste ou use as setas."
       >
-        <PriorityList priority={look.pillPriority} />
+        <PriorityList priority={fullPriority(look.pillPriority)} />
       </Field>
     </>
   )

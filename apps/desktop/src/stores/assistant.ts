@@ -22,6 +22,8 @@ export type Activity =
   | { kind: 'timer'; label: string; endsAt: number; total: number }
   | { kind: 'music'; title: string; artist: string; playing: boolean }
   | { kind: 'volume'; level: number }
+  /** Morning weather or heavy rain coming; `warn` = a storm. */
+  | { kind: 'weather'; temp: number; code: number; isDay: boolean; label: string; warn: boolean }
   /** Quick system reaction (Caps Lock, mic, brightness, battery, headset). */
   | { kind: 'hud'; icon: HudIcon; label: string; level?: number; warn?: boolean }
   | {

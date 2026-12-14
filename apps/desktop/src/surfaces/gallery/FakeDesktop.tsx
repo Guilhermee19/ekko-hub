@@ -1,6 +1,6 @@
 import { Volume2, Wifi } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
-import type { DisplayMode } from '@/lib/ipc'
+import { DOCK_WIDTH, ORB_WINDOW, POPOVER_SIZE, type DisplayMode } from '@/lib/ipc'
 import { useSettings } from '@/stores/settings'
 import { DockSurface } from '../dock/DockSurface'
 import { HubSurface } from '../hub/HubSurface'
@@ -26,6 +26,10 @@ interface FakeDesktopProps {
 export function FakeDesktop({ mode, popover, onTogglePopover }: FakeDesktopProps) {
   const dockRight = useSettings((s) => s.settings.dockSide === 'right')
   const notch = useSettings((s) => s.settings.notch)
+  const modes = useSettings((s) => s.settings.modes)
+  const orbSize = Math.round(ORB_WINDOW * modes.orb.scale)
+  const panel = POPOVER_SIZE[modes.panelSize]
+  const dockW = DOCK_WIDTH[modes.dock.size]
   const notchCanvas = canvas(notch.size)
   const notchLeft = placeNotch(SCREEN.w, notchCanvas.w, notch.offset).left
   return (
@@ -44,12 +48,12 @@ export function FakeDesktop({ mode, popover, onTogglePopover }: FakeDesktopProps
         </Win>
       )}
       {mode === 'orb' && (
-        <Win style={{ right: 24, bottom: TASKBAR_H + 60, width: 96, height: 96 }}>
+        <Win style={{ right: 24, bottom: TASKBAR_H + 60, width: orbSize, height: orbSize }}>
           <OrbSurface />
         </Win>
       )}
       {mode === 'dock' && (
-        <Win style={{ [dockRight ? 'right' : 'left']: 0, top: 0, width: 400, height: WORK_H }}>
+        <Win style={{ [dockRight ? 'right' : 'left']: 0, top: 0, width: dockW, height: WORK_H }}>
           <DockSurface />
         </Win>
       )}
@@ -60,7 +64,12 @@ export function FakeDesktop({ mode, popover, onTogglePopover }: FakeDesktopProps
       )}
       {mode === 'voice-only' && (
         <Win
-          style={{ left: (SCREEN.w - 560) / 2, bottom: TASKBAR_H + 40, width: 560, height: 140 }}
+          style={{
+            left: (SCREEN.w - 560) / 2,
+            ...(modes.voice.position === 'top' ? { top: 40 } : { bottom: TASKBAR_H + 40 }),
+            width: 560,
+            height: 140,
+          }}
         >
           <VoiceSurface />
         </Win>
@@ -69,10 +78,10 @@ export function FakeDesktop({ mode, popover, onTogglePopover }: FakeDesktopProps
         <Win
           style={
             mode === 'orb'
-              ? { right: 132, bottom: TASKBAR_H + 60, width: 400, height: 580 }
+              ? { right: 36 + orbSize, bottom: TASKBAR_H + 60, width: panel.w, height: panel.h }
               : mode === 'taskbar'
-                ? { left: 12, bottom: TASKBAR_H + 12, width: 400, height: 580 }
-                : { right: 12, bottom: TASKBAR_H + 12, width: 400, height: 580 }
+                ? { left: 12, bottom: TASKBAR_H + 12, width: panel.w, height: panel.h }
+                : { right: 12, bottom: TASKBAR_H + 12, width: panel.w, height: panel.h }
           }
         >
           <PanelSurface />

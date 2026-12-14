@@ -13,9 +13,7 @@ import { AboutPage } from './sections/AboutPage'
 import { ClipboardSettingsPage } from './sections/ClipboardSettingsPage'
 import { DisplayPage } from './sections/DisplayPage'
 import { MenuPage } from './sections/MenuPage'
-import { NotchPage } from './sections/NotchPage'
 import { NotificationsSettingsPage } from './sections/NotificationsSettingsPage'
-import { PillPage } from './sections/PillPage'
 import { SeasonsPage } from './sections/SeasonsPage'
 import { WeatherSettingsPage } from './sections/WeatherSettingsPage'
 
@@ -26,8 +24,6 @@ export type SectionId =
   | 'weather'
   | 'appearance'
   | 'display'
-  | 'notch'
-  | 'pill'
   | 'seasons'
   | 'menu'
   | 'avatar'
@@ -47,8 +43,6 @@ export const SECTIONS: Record<SectionId, ComponentType> = {
   weather: WeatherSettingsPage,
   appearance: AppearancePage,
   display: DisplayPage,
-  notch: NotchPage,
-  pill: PillPage,
   seasons: SeasonsPage,
   menu: MenuPage,
   avatar: AvatarPage,
