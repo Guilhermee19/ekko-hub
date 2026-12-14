@@ -3,7 +3,8 @@
 export type SurfaceTone = 'default' | 'darker' | 'tinted'
 export type ReduceMotion = 'system' | 'on' | 'off'
 /** Live activities competing for the pill; the first active one in the list wins. */
-export type PillItem = 'timer' | 'event' | 'music'
+export type PillItem = 'timer' | 'event' | 'music' | 'weather'
+export const PILL_ITEMS: PillItem[] = ['timer', 'event', 'music', 'weather']
 export type AvatarStyle = 'pill' | 'round' | 'line' | 'pixel' | 'visor'
 /** Outline around the notch, so its edges show on any wallpaper. */
 export type NotchOutline = 'none' | 'line' | 'glow' | 'shadow'
@@ -23,6 +24,8 @@ export interface PillShow {
   battery: boolean
   /** Quick flashes when Caps Lock, mic, brightness, volume or power change. */
   system: boolean
+  /** The weather in the morning and heavy rain coming. */
+  weather: boolean
 }
 
 /** Panel menu pages (ids from `surfaces/panel/nav.ts`). */
@@ -93,8 +96,9 @@ export const DEFAULT_APPEARANCE: AppearanceSettings = {
     event: true,
     battery: true,
     system: true,
+    weather: true,
   },
-  pillPriority: ['timer', 'event', 'music'],
+  pillPriority: ['timer', 'event', 'music', 'weather'],
   fontScale: 1,
   reduceMotion: 'system',
   avatarStyle: 'pill',

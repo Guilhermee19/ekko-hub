@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::appearance::AppearanceSettings;
 use crate::general::GeneralSettings;
 use crate::integrations::IntegrationsSettings;
+use crate::modes::ModesSettings;
 use crate::notch::NotchSettings;
 use crate::shortcuts::ShortcutSettings;
 use crate::weather::WeatherSettings;
@@ -105,6 +106,8 @@ pub struct Settings {
     pub monitor: usize,
     pub orb_position: Option<(i32, i32)>,
     pub notch: NotchSettings,
+    /// Dock, orb, taskbar, hub, voice and popover customization.
+    pub modes: ModesSettings,
     /// Accent override, notch look, pill content, panel scale (on top of the persona).
     pub appearance: AppearanceSettings,
     /// False until the welcome flow is finished (shown on first run).
@@ -135,6 +138,7 @@ impl Default for Settings {
             monitor: 0,
             orb_position: None,
             notch: NotchSettings::default(),
+            modes: ModesSettings::default(),
             appearance: AppearanceSettings::default(),
             onboarded: false,
             integrations: IntegrationsSettings::default(),

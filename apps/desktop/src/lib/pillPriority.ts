@@ -1,4 +1,9 @@
-import type { PillItem, PillShow } from './ipc'
+import { PILL_ITEMS, type PillItem, type PillShow } from './ipc'
+
+/** Saved order plus any item added after it was saved (old settings files). */
+export function fullPriority(saved: readonly PillItem[]): PillItem[] {
+  return [...saved, ...PILL_ITEMS.filter((i) => !saved.includes(i))]
+}
 
 /**
  * Which live activity the collapsed pill shows: the first one in the user's priority

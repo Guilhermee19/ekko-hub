@@ -15,6 +15,7 @@ import { useAssistant } from '@/stores/assistant'
 import { requestConfirm, type Risk } from '@/stores/confirm'
 import { VISIBLE_NAV, type PageId } from '@/surfaces/panel/nav'
 import { MODES } from '@/surfaces/settings/DisplayModePicker'
+import { awakeCommands } from '../awake/commands'
 import { pickColor } from '../colors/store'
 import { useHabits } from '../habits/store'
 import { useMusic } from '../music/store'
@@ -180,5 +181,5 @@ function settings(): PaletteCommand[] {
 
 /** Every palette command; `onNavigate` absent = no "Ir para" group. */
 export function buildCatalog(ctx: CatalogContext): PaletteCommand[] {
-  return [...actions(ctx), ...navigation(ctx), ...settings()]
+  return [...actions(ctx), ...awakeCommands(), ...navigation(ctx), ...settings()]
 }

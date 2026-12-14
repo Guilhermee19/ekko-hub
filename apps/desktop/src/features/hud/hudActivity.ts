@@ -1,7 +1,7 @@
 import type { HudEvent } from '@/lib/ipc'
 import type { Activity } from '@/stores/assistant'
 
-/** Battery news and system reactions, each with its own toggle in Configurações → Pílula e avisos. */
+/** Battery news and system reactions, each with its own toggle in Configurações → Modo de exibição → Notch. */
 export type HudGroup = 'battery' | 'system'
 
 export interface HudFlash {

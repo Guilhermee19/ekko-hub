@@ -38,3 +38,26 @@ pub fn shelf_copy_image(app: AppHandle, id: String) -> Result<(), String> {
         .ok_or("esse arquivo não está mais na prateleira")?;
     capture::copy_image(&path)
 }
+
+/// "Copiar texto": reads the text in a shelved image (Windows OCR) and copies it.
+/// Returns the text; empty when the image has none (nothing is copied then).
+#[tauri::command]
+pub async fn shelf_copy_text(app: AppHandle, id: String) -> Result<String, String> {
+    let path = app
+        .state::<ShelfService>()
+        .data()
+        .find(&id)
+        .map(|i| i.path.clone())
+        .ok_or("esse arquivo não está mais na prateleira")?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let text =
+            ekko_os::ocr::read_text(std::path::Path::new(&path)).map_err(|e| e.to_string())?;
+        if !text.is_empty() {
+            ekko_os::clipboard::write_text(&text)
+                .map_err(|_| "a área de transferência está ocupada, tente de novo".to_owned())?;
+        }
+        Ok(text)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}

@@ -4,19 +4,19 @@
 
 ![O notch do Ekko abrindo ao passar o mouse](docs/screenshots/anim-notch.webp)
 
-> **Versão 0.9.0, prévia.** O que já funciona está listado abaixo. As telas que ainda não estão prontas ficam fora dos menus até a fase delas chegar.
+> **Versão 0.10.0, prévia.** O que já funciona está listado abaixo. As telas que ainda não estão prontas ficam fora dos menus até a fase delas chegar.
 
 ---
 
 ## Baixar
 
-1. Baixe o instalador `Ekko_0.9.0_x64-setup.exe` em **[Releases](https://github.com/Guilhermee19/ekko-hub/releases/latest)**.
+1. Baixe o instalador `Ekko_0.10.0_x64-setup.exe` em **[Releases](https://github.com/Guilhermee19/ekko-hub/releases/latest)**.
 2. Rode o instalador. O app ainda não tem assinatura digital, então o Windows SmartScreen pode mostrar um aviso. Clique em **Mais informações → Executar assim mesmo**.
 3. Na primeira vez, as boas-vindas pedem seu nome e o jeito que você quer ver o Ekko.
 
 **Requisitos:** Windows 10 ou 11 (64 bits). O WebView2 já vem no Windows 11; no Windows 10, o instalador baixa se faltar.
 
-**macOS (prévia):** baixe o `Ekko_0.9.0_universal.dmg` na mesma página (Apple Silicon e Intel, macOS 11 ou mais novo) e arraste o Ekko para Aplicativos. O app não é notarizado pela Apple, então na primeira vez o macOS bloqueia: abra **Ajustes do Sistema → Privacidade e Segurança** e clique em **Abrir mesmo assim**. No Mac funcionam o notch, painel, agenda, timers, prateleira e integrações. Os recursos ligados ao Windows (música do sistema, volume, bateria, print de área, limpeza do PC, arrastar da prateleira) ainda não existem lá.
+**macOS (prévia):** baixe o `Ekko_0.10.0_universal.dmg` na mesma página (Apple Silicon e Intel, macOS 11 ou mais novo) e arraste o Ekko para Aplicativos. O app não é notarizado pela Apple, então na primeira vez o macOS bloqueia: abra **Ajustes do Sistema → Privacidade e Segurança** e clique em **Abrir mesmo assim**. No Mac funcionam o notch, painel, agenda, timers, prateleira e integrações. Os recursos ligados ao Windows (música do sistema, volume, bateria, print de área, limpeza do PC, arrastar da prateleira) ainda não existem lá.
 
 ---
 
@@ -38,7 +38,7 @@ A pílula no topo muda conforme o que está acontecendo. Você escolhe o que ela
 
 - **Timers e Pomodoro:** continuam contando com o painel fechado. Quando acabam, o próprio notch cresce num cartão com "Adiar 5 min".
 - **Bateria:** a do notebook e a de fones, mouses e teclados sem fio, por Bluetooth ou pelo dongle USB (HyperX Cloud Stinger Core Wireless e mouses Attack Shark), com aviso de bateria fraca.
-- **Música:** mostra o que toca em qualquer player do Windows (o app do Spotify, o YouTube no navegador e outros), com tocar/pausar, próxima, anterior e o volume do Windows. As barrinhas no notch seguem o som de verdade, e ao lado delas ficam botões pequenos para voltar, pausar e avançar sem abrir o painel (dá para tirar em *Configurações → Pílula e avisos*).
+- **Música:** mostra o que toca em qualquer player do Windows (o app do Spotify, o YouTube no navegador e outros), com tocar/pausar, próxima, anterior e o volume do Windows. As barrinhas no notch seguem o som de verdade, e ao lado delas ficam botões pequenos para voltar, pausar e avançar sem abrir o painel (dá para tirar em *Configurações → Modo de exibição*).
 - **Do seu jeito:** escolha os cards do Início (água, tarefas, agenda, Meu PC, copiados…) e arraste para mudar a ordem; escolha também quais páginas aparecem no menu.
 - **Agenda:** conectado ao Google Agenda, avisa antes do compromisso e na hora. Um **Confirmar** tira o evento do notch; sem confirmação, ele avisa de novo e fica no notch com um ícone de atraso. Quanto tempo antes, quantas vezes repetir e a cada quanto tempo ficam em *Configurações → Notificações*.
 - **E-mail:** conectado ao Gmail ou ao Outlook (Hotmail), mostra a caixa de entrada na página *E-mail* e avisa no notch quando chega e-mail novo. O botão **Ver** abre a mensagem no navegador. É só leitura: o Ekko não apaga nem envia nada, e promoções não geram aviso.
@@ -78,7 +78,7 @@ No Natal, Ano Novo, Carnaval, Páscoa, Dia dos Namorados e Halloween, o notch ga
 - **Verificar meu PC:** analisa memória, processador, programas que abrem com o Windows, arquivos temporários, lixeira e espaço em disco. Também limpa temporários antigos e esvazia a lixeira, avisando antes quanto espaço vai liberar.
 
 ### 🪟 Do jeito que você quiser
-O Ekko não precisa ficar no topo. Escolha entre **notch**, **bandeja** (perto do relógio), **bolha flutuante**, **dock lateral**, **central** (uma janela grande) ou **só voz**. Todos têm o mesmo visual do notch, e a troca acontece na hora.
+O Ekko não precisa ficar no topo. Escolha entre **notch**, **bandeja** (perto do relógio), **bolha flutuante**, **dock lateral**, **central** (uma janela grande) ou **só voz**. Todos têm o mesmo visual do notch, e a troca acontece na hora. Cada modo tem as suas opções em *Configurações → Modo de exibição*: no dock, por exemplo, o lado, a altura da aba, abrir com o mouse ou com clique e a largura do painel.
 
 | Bandeja, perto do relógio | Central |
 |---|---|

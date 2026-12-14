@@ -2,6 +2,7 @@ import { useRef, type PointerEvent } from 'react'
 import { backend } from '@/lib/ipc'
 import { cn } from '@/lib/cn'
 import { useAssistant } from '@/stores/assistant'
+import { useSettings } from '@/stores/settings'
 import { SeasonSky } from '@/features/season/SeasonSky'
 import { useSeason } from '@/features/season/useSeason'
 import { EkkoEyes } from '@/ui/EkkoEyes'
@@ -15,6 +16,9 @@ export function OrbSurface() {
   const hasActivity = useAssistant((s) => Boolean(s.activity || s.toast))
   const start = useRef<{ x: number; y: number } | null>(null)
   const season = useSeason()
+  const orb = useSettings((s) => s.settings.modes.orb)
+  // Fades while idle (Modo de exibição → Bolha); hover or any activity brings it back.
+  const faded = phase === 'idle' && !hasActivity
 
   const onPointerDown = (e: PointerEvent) => {
     start.current = { x: e.screenX, y: e.screenY }
@@ -33,7 +37,10 @@ export function OrbSurface() {
   }
 
   return (
-    <div className="no-select grid h-full w-full place-items-center">
+    <div
+      style={{ zoom: orb.scale, opacity: faded ? orb.idleOpacity : 1 }}
+      className="no-select grid h-full w-full place-items-center transition-opacity duration-300 hover:opacity-100!"
+    >
       <button
         type="button"
         aria-label="Abrir o Ekko"

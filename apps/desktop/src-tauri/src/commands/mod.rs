@@ -1,4 +1,5 @@
 pub mod appearance;
+pub mod awake;
 pub mod calendar;
 pub mod capture;
 pub mod clipboard;
@@ -13,6 +14,7 @@ pub mod hud;
 pub mod integrations;
 pub mod mail;
 pub mod media;
+pub mod modes;
 pub mod notch;
 pub mod productivity;
 pub mod settings;

@@ -23,8 +23,9 @@ export function TaskbarSurface({ onOpen }: { onOpen?: () => void }) {
   const name = useSettings((s) => s.settings.assistantName)
   const track = useMusic((s) => s.track)
   const playing = useMusic((s) => s.playing)
+  const taskbar = useSettings((s) => s.settings.modes.taskbar)
   const busy = phase !== 'idle'
-  const showTrack = track && !busy
+  const showTrack = taskbar.showMusic && track && !busy
 
   return (
     <div className="no-select flex h-full w-full items-center p-1">
@@ -67,7 +68,7 @@ export function TaskbarSurface({ onOpen }: { onOpen?: () => void }) {
             {showTrack ? track.artist : STATUS[phase]}
           </span>
         </span>
-        {showTrack && <MiniTransport playing={playing} />}
+        {showTrack && taskbar.showControls && <MiniTransport playing={playing} />}
       </div>
     </div>
   )
